@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const API = 'http://127.0.0.1:8000'
-
+const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const WS = API.replace(/^http/, 'ws')
 function App() {
   const [matches, setMatches] = useState([])
   const [selectedId, setSelectedId] = useState(null)
@@ -258,7 +258,7 @@ function App() {
       if (cancelled) return
 
       socket = new WebSocket(
-        `ws://127.0.0.1:8000/ws?matchId=${selectedId}&since=0`
+        `${WS}/ws?matchId=${selectedId}&since=0`
       )
 
       socket.onopen = () => {
