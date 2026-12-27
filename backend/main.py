@@ -17,7 +17,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://krikbuzz-live.vercel.app",
+        "https://krikbuzz-live-eosin-omega.vercel.app",
+        "https://krikbuzz-live-git-main-krikbuzz-live-team.vercel.app",
+        "https://krikbuzz-live-nj2ahqru6-krikbuzz-live-team.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
